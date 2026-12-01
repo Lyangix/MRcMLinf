@@ -1,0 +1,23 @@
+True causal effect: 0.3 
+Independently selected SNPs: 99 
+True outlying SNPs in the full pool: 5 
+True outlying SNPs passing screening: 5 
+  estimate         se  ci_lower  ci_upper      p_value K n_retained
+ 0.2348302 0.05576819 0.1255266 0.3441339 2.544377e-05 5         94
+         tau2    n  p      penalty penalty_per_snp converged inference_ok
+ 0.0002064824 3000 99 loglogn_logp        9.558939      TRUE         TRUE
+ K_at_upper_boundary
+               FALSE
+           SNP passes_screening identified_as_outlying
+ sim_snp000059             TRUE                   TRUE
+ sim_snp000053             TRUE                   TRUE
+ sim_snp000031             TRUE                   TRUE
+ sim_snp000054             TRUE                   TRUE
+ sim_snp000020             TRUE                   TRUE
+True positives: 5 False positives: 0 False negatives: 0 
+True positive rate: 1 
+False discovery proportion: 0 
+Exact recovery of all outlying SNPs: TRUE 
+Per-K diagnostic flags remain available in fit$diagnostics.
+SE with same-GWAS adjustment: 0.05608601 
+Selected K under 2K log(p): 5 

@@ -1,0 +1,17 @@
+Package: MRcMLinf
+Type: Package
+Title: Robust Random-Effects Constrained Maximum Likelihood for Mendelian Randomization
+Version: 0.1.1
+Authors@R: c(
+    person("Yang", "Liu", role = "aut"))
+Description: Fits a robust random-effects constrained maximum likelihood
+    estimator to harmonized two-sample Mendelian randomization summary
+    statistics. Implements trimming and model selection with a
+    K * log(log(n)) * log(p) penalty, alternative penalties, optional
+    linkage-disequilibrium and same-GWAS covariance adjustments, and
+    reproducible genotype-based simulations with independent screening data.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats
+NeedsCompilation: no

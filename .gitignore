@@ -1,0 +1,9 @@
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+*.tar.gz
+*.zip
+simulation/output/
+examples/output/
+.DS_Store

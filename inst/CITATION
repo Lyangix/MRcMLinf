@@ -1,0 +1,5 @@
+bibentry(bibtype = "Manual",
+  title = "MRcMLinf: Robust Random-Effects Constrained Maximum Likelihood for Mendelian Randomization",
+  author = c(person("Yang", "Liu"), person("Wei", "Pan")),
+  year = "2026",
+  note = "R package version 0.1.1. Please also cite the accompanying MR-cML-inf manuscript and the MR-cML and MR-RAPS method papers; see NOTICE.md and the package README.")

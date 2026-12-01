@@ -1,0 +1,13 @@
+^\.github$
+^\.gitignore$
+^LICENSE$
+^NOTICE\.md$
+^load\.R$
+^examples$
+^simulation$
+^tools$
+^VALIDATION\.txt$
+^RELEASE_CHECKLIST\.txt$
+^.*\.zip$
+^.*\.tar\.gz$
+^.*\.Rcheck$
