@@ -125,13 +125,10 @@ The generator returns paired scenarios sharing exposure/screening GWASs:
 | `balanced` | present | none |
 | `mixed` | present | `n_outlying` |
 
-Genotypes use the study's blockwise Markov-copy mechanism, with block MAFs Uniform(0.1,0.4) and within-block correlation `rho^abs(j-k)`. Genotypes are standardized within each sample. Marginal GWAS SEs follow the original `sqrt(var(phenotype) / sum(genotype^2))` approximation. The large genotype matrix is regenerated blockwise for cross-products rather than stored whole.
 
-The default `variance_regime="fixed_total"` fixes exposure heritability at 0.2375, diffuse genetic variance at 0.0296875, and outlying genetic variance at 0.2, normalizing each component with its LD quadratic form. Null SNPs are zero-effect SNPs; with LD, they occupy whole blocks. For outliers under LD, joint effects solve `R * alpha_dir = delta`, so the **marginal** outlying support remains the requested SNP set. Outcome residual variance follows `max(1 - total_genetic_variance, 0.5)`, including cross-terms.
+The default `variance_regime="fixed_total"` fixes exposure heritability at 0.2375, diffuse genetic variance at 0.0296875, and outlying genetic variance at 0.2, normalizing each component with its LD quadratic form. Null SNPs are zero-effect SNPs.
 
-The `original` variance regime retains raw exposure variance `5e-5` per signal and diffuse SD `0.25/sqrt(n_y)`, for the earlier 5,000-SNP no-LD settings. Parameters and realized component checks are returned in `settings` and `checks`.
-
-Three separately generated GWAS samples supply exposure estimation, screening, and outcome estimation. `select_mr_data()` uses **only the independent screening** Z-statistic. `lambda=0` uses all candidates; positive lambda selects `abs(Z_screen)>lambda`. Lambda is an absolute Z threshold, not the empirical analysis's screening-level q. The genotype generator does not perform same-dataset randomized selection or Rao-Blackwell correction.
+Three separately generated GWAS samples supply exposure estimation, screening, and outcome estimation. `select_mr_data()` uses **only the independent screening** Z-statistic. `lambda=0` uses all candidates; positive lambda selects `abs(Z_screen)>lambda`. Lambda is an absolute Z threshold.
 
 For the paper's 10,000-SNP design, specify:
 
@@ -145,8 +142,6 @@ sim <- simulate_mr_data(
 
 Use null counts 5,000, 2,500 or 0; use `rho=0` or `rho=0.5`. This full-size generation takes substantially longer than the small example. `simulation/paper_settings.csv` records these settings.
 
-When nulls or LD make inlier heterogeneity non-common, use the K=0 APS fit on the **true selected inliers** as a reference. The simulation runner reports this oracle reference along with recovery and inference metrics.
-
 ## Run a small simulation
 
 ```sh
@@ -155,6 +150,4 @@ Rscript simulation/run_simulation.R --replicates=3 --p=200 --null=100 --n=3000 \
   --out=simulation/output
 ```
 
-Set `--theta=0` for a causal-null run. The runner saves all results, failed-fit counts, convergence flags, estimated model sizes, selected-set recovery, heterogeneity references, coverage and rejection rates with explicit denominators. A few repetitions are a functionality demonstration, not a calibration study. `--first` allows disjoint replicate chunks; no Slurm account or site-specific paths are embedded.
-
-The runner and settings are also included in installed packages under `system.file("simulation", package="MRcMLinf")`. Run that copy with `Rscript`; its default output directory is `MRcMLinf-simulation-output` in the current working directory. Specify `--out` to choose another location.
+Set `--theta=0` for a causal-null run. 
